@@ -39,3 +39,25 @@ it('should truncate a word if longer than size', () => {
   const pieces = chunk('hello you', 4);
   expect(pieces).toEqual(['hell', 'o', 'you']);
 });
+
+it('should count double width characters as two individual characters', () => {
+  const pieces = chunk('🧀🧀🧀🧀 🧀🧀🧀🧀', 4);
+  expect(pieces).toEqual(['🧀🧀', '🧀🧀', '🧀🧀', '🧀🧀']);
+});
+
+// this test does not pass yet
+it.skip('should not cut combined characters', () => {
+  // one woman runner emoji with a colour is seven characters
+  // RUNNER(2) + COLOUR(2) + ZJW + GENDER + VS15
+  const runners = '🏃🏽‍♀️🏃🏽‍♀️🏃🏽‍♀️';
+  // each of these characters is two bytes
+  const chineseText = '𤻪𬜬𬜯';
+
+  // split length the same as character length
+  expect(chunk(runners, 7)).toEqual(['🏃🏽‍♀️', '🏃🏽‍♀️', '🏃🏽‍♀️']);
+  expect(chunk(chineseText, 2)).toEqual(['𤻪', '𬜬', '𬜯']);
+
+  // split length less than character length
+  expect(chunk(runners, 2)).toEqual(['🏃🏽‍♀️', '🏃🏽‍♀️', '🏃🏽‍♀️']);
+  expect(chunk(chineseText, 1)).toEqual(['𤻪', '𬜬', '𬜯']);
+});
