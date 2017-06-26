@@ -19,7 +19,7 @@ export default function(text, chunkSize) {
   assertIsValidChunkSize(chunkSize);
 
   const chunks = [];
-  let characters = [...text];
+  let characters = Array.from(text);
 
   while (characters.length > chunkSize) {
     const splitAt = characters.lastIndexOf(' ', chunkSize);
