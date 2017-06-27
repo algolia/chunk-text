@@ -51,7 +51,7 @@ it('should count double width characters as single characters', () => {
 });
 
 // this test does not pass yet
-it.skip('should not cut combined characters', () => {
+it('should not cut combined characters', () => {
   // one woman runner emoji with a colour is seven bytes, or five characters
   // RUNNER(2) + COLOUR(2) + ZJW + GENDER + VS15
   const runners = '🏃🏽‍♀️🏃🏽‍♀️🏃🏽‍♀️';

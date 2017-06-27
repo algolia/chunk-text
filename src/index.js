@@ -1,3 +1,6 @@
+/* eslint-disable import/no-commonjs */
+const runes = require('runes');
+
 const assertIsValidText = function(text) {
   if (typeof text !== 'string') {
     throw new TypeError(
@@ -19,7 +22,7 @@ export default function(text, chunkSize) {
   assertIsValidChunkSize(chunkSize);
 
   const chunks = [];
-  let characters = Array.from(text);
+  let characters = runes(text);
 
   while (characters.length > chunkSize) {
     const splitAt = characters.lastIndexOf(' ', chunkSize);
