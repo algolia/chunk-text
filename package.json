@@ -22,15 +22,15 @@
     "chunk-text": "./bin/server.js"
   },
   "scripts": {
-    "test": "yarn run lint && jest",
+    "test": "npm run-script lint && jest",
     "build": "babel src --out-dir dist --delete-dir-on-start --ignore \"**/__tests__/*\"",
     "lint": "eslint src",
-    "lint:fix": "yarn run lint --fix",
+    "lint:fix": "npm run-script lint --fix",
     "changelog": "conventional-changelog --preset angular --infile CHANGELOG.md --same-file",
     "changelog:unreleased": "conventional-changelog --preset angular --output-unreleased",
     "start": "node --unhandled-rejections=strict --trace-warnings ./bin/server.js",
-    "chunk": "npm run start",
-    "chunk-text": "npm run start"
+    "chunk": "npm run-script start",
+    "chunk-text": "npm run-script start"
   },
   "devDependencies": {
     "@babel/cli": "^7.10.5",
