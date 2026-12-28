@@ -35,8 +35,7 @@ const out = chunk('hello world how are you?', 7);
 /* ['hello', 'world', 'how are', 'you?'] */
 ```
 
-If no space is detected before `chunkSize` is reached, then it will truncate the word to always
-ensure the resulting text chunks have at maximum a length of `chunkSize`.
+The chunker prefers to break at a space so that words stay intact. Only when a word is too long to fit in a chunk does it split the word. The remaining characters continue in the next chunk.
 
 ``` javascript
 const out = chunk('hello world', 4);
